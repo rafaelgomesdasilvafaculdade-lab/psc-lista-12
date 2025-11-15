@@ -1,0 +1,50 @@
+package ContaBancaria;
+
+public class ContaBancaria02 {
+
+    private String numeroConta;
+    private String titular;
+    private double saldo;
+
+   
+    public String getNumeroConta() { return numeroConta; }
+    public String getTitular() { return titular; }
+    public double getSaldo() { return saldo; }
+
+    public void setNumeroConta(String numeroConta) {
+        if (numeroConta == null || numeroConta.isEmpty()) {
+            System.out.println("Número da conta inválido!");
+        } else {
+            this.numeroConta = numeroConta;
+        }
+    }
+
+    public void setTitular(String titular) {
+        if (titular == null || titular.isEmpty()) {
+            System.out.println("Titular inválido!");
+        } else {
+            this.titular = titular;
+        }
+    }
+
+   
+    public void depositar(double valor) {
+        if (valor > 0) {
+            saldo += valor;
+            System.out.println("Depósito de R$ " + valor + " realizado com sucesso!");
+        } else {
+            System.out.println("Erro: O valor do depósito deve ser positivo.");
+        }
+    }
+
+    public void sacar(double valor) {
+        if (valor <= 0) {
+            System.out.println("Erro: O valor do saque deve ser positivo.");
+        } else if (valor > saldo) {
+            System.out.println("Erro: Saldo insuficiente para saque.");
+        } else {
+            saldo -= valor;
+            System.out.println("Saque de R$ " + valor + " realizado com sucesso!");
+        }
+    }
+}
